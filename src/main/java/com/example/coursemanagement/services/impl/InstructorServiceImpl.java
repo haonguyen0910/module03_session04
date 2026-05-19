@@ -10,7 +10,7 @@ import java.util.List;
 
 @Service
 public class InstructorServiceImpl implements InstructorService {
-    private final InstructorRepository instructorRepository;
+    private InstructorRepository instructorRepository;
 
     public InstructorServiceImpl(InstructorRepository instructorRepository) {
         this.instructorRepository = instructorRepository;
