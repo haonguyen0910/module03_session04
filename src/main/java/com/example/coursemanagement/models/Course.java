@@ -3,6 +3,9 @@ package com.example.coursemanagement.models;
 import com.example.coursemanagement.utils.CourseStatus;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name="courses")
 public class Course {
@@ -17,17 +20,20 @@ public class Course {
     @Enumerated(EnumType.STRING)
     private CourseStatus status;
 
-    @Column(nullable = false)
-    private Long instructorId;
+    @ManyToOne
+    @JoinColumn(name = "instructor_id")
+    private Instructor instructor;
+
+    @OneToMany(mappedBy = "course")
+    private List<StudentEnrollment> enrollments = new ArrayList<>();
 
     public Course() {
     }
 
-    public Course(Long id, String title, CourseStatus status, Long instructorId) {
+    public Course(Long id, String title, CourseStatus status) {
         this.id = id;
         this.title = title;
         this.status = status;
-        this.instructorId = instructorId;
     }
 
     public Long getId() {
@@ -54,12 +60,20 @@ public class Course {
         this.status = status;
     }
 
-    public Long getInstructorId() {
-        return instructorId;
+    public Instructor getInstructor() {
+        return instructor;
     }
 
-    public void setInstructorId(Long instructorId) {
-        this.instructorId = instructorId;
+    public void setInstructor(Instructor instructor) {
+        this.instructor = instructor;
+    }
+
+    public List<StudentEnrollment> getEnrollments() {
+        return enrollments;
+    }
+
+    public void setEnrollments(List<StudentEnrollment> enrollments) {
+        this.enrollments = enrollments;
     }
 
     @Override
@@ -68,7 +82,8 @@ public class Course {
                 "id=" + id +
                 ", title='" + title + '\'' +
                 ", status=" + status +
-                ", instructorId=" + instructorId +
+                ", instructor=" + instructor +
+                ", enrollments=" + enrollments +
                 '}';
     }
 }

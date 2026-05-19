@@ -2,6 +2,9 @@ package com.example.coursemanagement.models;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "instructors")
 public class Instructor {
@@ -14,6 +17,9 @@ public class Instructor {
 
     @Column(nullable = false)
     private String email;
+
+    @OneToMany(mappedBy = "instructor")
+    List<Course> courses = new ArrayList<>();
 
     public Instructor() {
     }
@@ -46,6 +52,14 @@ public class Instructor {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public List<Course> getCourses() {
+        return courses;
+    }
+
+    public void setCourses(List<Course> courses) {
+        this.courses = courses;
     }
 
     @Override
