@@ -52,7 +52,7 @@ public class Course {
         this.title = title;
     }
 
-    public CourseStatus getStatus() {
+    public String getStatus() {
         return status;
     }
 

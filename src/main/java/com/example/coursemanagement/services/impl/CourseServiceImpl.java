@@ -4,9 +4,14 @@ import com.example.coursemanagement.models.Course;
 import com.example.coursemanagement.models.Instructor;
 import com.example.coursemanagement.models.dto.request.CourseCreateRequest;
 import com.example.coursemanagement.models.dto.request.CourseUpdateRequest;
+import com.example.coursemanagement.models.dto.response.CourseResponse;
 import com.example.coursemanagement.repositories.CourseRepository;
 import com.example.coursemanagement.repositories.InstructorRepository;
 import com.example.coursemanagement.services.CourseService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -44,5 +49,34 @@ public class CourseServiceImpl implements CourseService {
         course.setInstructor(instructor);
 
         courseRepository.save(course);
+    }
+
+    @Override
+    public Page<CourseResponse> getPagedCourses(int page, int size, String sortBy, Sort.Direction direction) {
+        if (page < 0) {
+            page = 0;
+        }
+        if (sortBy == null || sortBy.isBlank()) {
+            sortBy = "id";
+        }
+
+        Sort sort = Sort.by(direction, sortBy);
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        Page<Course> coursePage = courseRepository.findAll(pageable);
+
+        return coursePage.map(this::mapToResponse);
+    }
+
+    private CourseResponse mapToResponse(Course course) {
+
+        CourseResponse response = new CourseResponse();
+
+        response.setId(course.getId());
+        response.setTitle(course.getTitle());
+        response.setStatus(course.getStatus());
+
+        return response;
     }
 }

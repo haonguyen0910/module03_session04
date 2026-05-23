@@ -3,7 +3,10 @@ package com.example.coursemanagement.controllers;
 import com.example.coursemanagement.models.dto.request.CourseCreateRequest;
 import com.example.coursemanagement.models.dto.request.CourseUpdateRequest;
 import com.example.coursemanagement.models.dto.response.ApiResponse;
+import com.example.coursemanagement.models.dto.response.CourseResponse;
 import com.example.coursemanagement.services.CourseService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +19,16 @@ public class CourseController {
 
     public CourseController(CourseService courseService) {
         this.courseService = courseService;
+    }
+
+    @GetMapping
+    public ResponseEntity<ApiResponse<Page<CourseResponse>>> getCourses(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size, @RequestParam(required = false) String sortBy,@RequestParam(defaultValue = "DESC") Sort.Direction direction) {
+
+        Page<CourseResponse> result = courseService.getPagedCourses(page, size, sortBy, direction);
+
+        ApiResponse<Page<CourseResponse>> response = new ApiResponse<>(true, "Ok", result);
+
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping
